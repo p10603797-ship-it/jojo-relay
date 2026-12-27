@@ -1,7 +1,7 @@
 {
  "v": 1,
  "version": "2.7.0",
- "build": "916e0a326273",
+ "build": "b2995df61f9f",
  "builds": [
   {
    "id": "6d4f241a1c55",
@@ -13,6 +13,10 @@
   },
   {
    "id": "916e0a326273",
+   "version": "2.7.0"
+  },
+  {
+   "id": "b2995df61f9f",
    "version": "2.7.0"
   }
  ],
@@ -87,17 +91,18 @@
  "files": {
   "gz": {
    "path": "game.lock",
-   "iv": "2MY9sK99pQSsoZ3z"
+   "iv": "IiAbOVEYm6UU7sFn"
   },
   "raw": {
    "path": "game.raw.lock",
-   "iv": "vvMypQiwgFXznKDZ"
+   "iv": "kIDdJgMuHhK3UFYi"
   }
  },
  "built": [
   ".nojekyll",
   "admin.json",
   "announce.json",
+  "audio",
   "css",
   "fonts",
   "game.lock",

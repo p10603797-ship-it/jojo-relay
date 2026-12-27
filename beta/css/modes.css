@@ -292,6 +292,7 @@ body.respawning #elimscreen { display: none; }
 .mh-me b { color: var(--yellow); font-weight: normal; }
 .mh-ladder { width: 100%; flex-wrap: wrap; justify-content: flex-end; gap: 3px; padding: 5px; background: rgba(0, 0, 0, 0.5); border-radius: 4px; }
 .mh-ladder span { min-width: 23px; height: 22px; padding: 0 3px; display: flex; align-items: center; justify-content: center; border-radius: 3px; background: rgba(255, 255, 255, 0.13); font-size: 9px; }
+.mh-ladder .icn { min-width: 21px; height: 21px; margin: 0 -2px; }
 .mh-ladder span.done { opacity: 0.35; }
 .mh-ladder span.cur { background: var(--yellow); color: #2a1a00; text-shadow: none; transform: scale(1.18); }
 .mh-ladder em { width: 100%; margin-top: 3px; font-style: normal; font-size: 12px; text-align: right; }
@@ -340,6 +341,7 @@ body.respawning #elimscreen { display: none; }
   .mh-top li { font-size: 11px; line-height: 17px; }
   .mh-line { font-size: 12px; padding: 3px 8px; }
   .mh-ladder span { min-width: 18px; height: 18px; font-size: 8px; }
+  .mh-ladder .icn { min-width: 17px; height: 17px; margin: 0 -2.5px; }
   .mh-mates { top: calc(58px + var(--sat)); width: 150px; }
   .mh-mate { height: 24px; font-size: 11px; }
   .mh-rring { width: 86px; height: 86px; }

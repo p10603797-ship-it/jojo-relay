@@ -12,12 +12,12 @@
   <meta name="description" content="Phortnite — a free 3D battle royale you can play in the browser, on iPad, with friends anywhere: invite them to your party and pick from loads of game modes.">
   <title>PHORTNITE</title>
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="icons/icon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="icons/icon-180.png">
   <link rel="stylesheet" href="css/fonts.css?h=ff189f23f6">
-  <link rel="stylesheet" href="css/style.css?h=1dd34b9e55">
+  <link rel="stylesheet" href="css/style.css?h=26ce01658b">
   <link rel="stylesheet" href="css/lobby.css?h=69f20ed074">
-  <link rel="stylesheet" href="css/modes.css?h=f092a12c6f">
+  <link rel="stylesheet" href="css/modes.css?h=a62a6d87e6">
   <link rel="stylesheet" href="css/map.css?h=75a81525f9">
   <link rel="stylesheet" href="css/accounts.css?h=714ffc0d67">
   <link rel="stylesheet" href="css/admin.css?h=9fb33b4a13">
@@ -159,9 +159,9 @@
     <div id="topright">
       <canvas id="minimap" width="200" height="200"></canvas>
       <div id="stats">
-        <span id="st-storm" class="pill storm"><b class="ico">◷</b><span>0:00</span></span>
-        <span id="st-alive" class="pill"><b class="ico">👤</b><span>1</span></span>
-        <span id="st-kills" class="pill"><b class="ico">✖</b><span>0</span></span>
+        <span id="st-storm" class="pill storm"><b class="ico" data-icon="stat_storm"><s>◷</s></b><span>0:00</span></span>
+        <span id="st-alive" class="pill"><b class="ico" data-icon="stat_alive"><s>👤</s></b><span>1</span></span>
+        <span id="st-kills" class="pill"><b class="ico" data-icon="stat_elims"><s>✖</s></b><span>0</span></span>
       </div>
       <div id="poi"></div>
     </div>
@@ -176,17 +176,17 @@
     </div>
 
     <div id="mats">
-      <div class="mat" data-m="wood"><i></i><span>0</span></div>
-      <div class="mat" data-m="stone"><i></i><span>0</span></div>
-      <div class="mat" data-m="metal"><i></i><span>0</span></div>
+      <div class="mat" data-m="wood"><i data-icon="wood"><s></s></i><span>0</span></div>
+      <div class="mat" data-m="stone"><i data-icon="stone"><s></s></i><span>0</span></div>
+      <div class="mat" data-m="metal"><i data-icon="metal"><s></s></i><span>0</span></div>
     </div>
 
-    <div id="ammo"><span class="mag">–</span><span class="res"></span><span class="wname"></span></div>
+    <div id="ammo"><span class="mag">–</span><i class="icn" data-icon=""></i><span class="res"></span><span class="wname"></span></div>
     <div id="hotbar"></div>
     <div id="buildbar">
-      <div class="bp" data-t="w"><b>▮</b><span>Wall</span><kbd>Q</kbd></div>
-      <div class="bp" data-t="f"><b>▬</b><span>Floor</span><kbd>Z</kbd></div>
-      <div class="bp" data-t="r"><b>◢</b><span>Ramp</span><kbd>C</kbd></div>
+      <div class="bp" data-t="w"><b data-icon="piece_wall"><s>▮</s></b><span>Wall</span><kbd>Q</kbd></div>
+      <div class="bp" data-t="f"><b data-icon="piece_floor"><s>▬</s></b><span>Floor</span><kbd>Z</kbd></div>
+      <div class="bp" data-t="r"><b data-icon="piece_ramp"><s>◢</s></b><span>Ramp</span><kbd>C</kbd></div>
     </div>
 
     <div id="prompt"></div>
