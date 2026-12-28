@@ -1,7 +1,7 @@
 {
  "v": 1,
- "version": "2.7.0",
- "build": "a7799d17aaeb",
+ "version": "2.8.0",
+ "build": "1074205f2d7e",
  "builds": [
   {
    "id": "6d4f241a1c55",
@@ -30,6 +30,10 @@
   {
    "id": "a7799d17aaeb",
    "version": "2.7.0"
+  },
+  {
+   "id": "1074205f2d7e",
+   "version": "2.8.0"
   }
  ],
  "kdf": "PBKDF2-SHA256",
@@ -103,11 +107,11 @@
  "files": {
   "gz": {
    "path": "game.lock",
-   "iv": "m7ry02F9poLaz1vT"
+   "iv": "LsnAY0tiJlYpuXpz"
   },
   "raw": {
    "path": "game.raw.lock",
-   "iv": "GwF9IsDkrFn003AM"
+   "iv": "xvW86XSqkbb8G8Zm"
   }
  },
  "built": [
