@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' blob: 'wasm-unsafe-eval' 'sha256-rTHltuC+WDi1olfykMIGBP6dQSs6PIQwkXGofCxu8dQ='; worker-src blob:; child-src blob:; frame-src 'none'; connect-src 'self' https://0.peerjs.com wss://0.peerjs.com wss://public.cloud.shiftr.io wss://broker.emqx.io:8084 wss://broker.hivemq.com:8884; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; manifest-src 'self'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' blob: 'wasm-unsafe-eval' 'sha256-GF9sZ8iBV9IntCrmEl5cY+Mst8x9ADFJ681v/9mA204='; worker-src blob:; child-src blob:; frame-src 'none'; connect-src 'self' https://0.peerjs.com wss://0.peerjs.com wss://public.cloud.shiftr.io wss://broker.emqx.io:8084 wss://broker.hivemq.com:8884; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; manifest-src 'self'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
@@ -23,7 +23,7 @@
   <link rel="stylesheet" href="css/admin.css?h=9fb33b4a13">
   <link rel="stylesheet" href="css/chat.css?h=240adcf483">
   <link rel="stylesheet" href="css/maps.css?h=f0375511d8">
-  <script>(function (c) { var b = false, m; try { b = parseInt(localStorage.getItem('phortnite.ban'), 10) >= 3; } catch (e) {} try { m = /(?:^|;\s*)phortnite_ban=(\d+)/.exec(document.cookie); b = b || (!!m && +m[1] >= 3); } catch (e) {} if (b) c.add('ls-banned'); else try { if (typeof PublicKeyCredential === 'function' && localStorage.getItem('phortnite.face:' + location.pathname.replace(/[^/]*$/, ''))) c.add('ls-faceid'); else if (localStorage.getItem('phortnite.pass:' + location.pathname.replace(/[^/]*$/, '')) || sessionStorage.getItem('phortnite.carry:' + location.pathname.replace(/[^/]*$/, ''))) c.add('ls-auto'); } catch (e) {} })(document.documentElement.classList);</script>
+  <script>(function (c) { var b = false, m; try { b = parseInt(localStorage.getItem('phortnite.ban'), 10) >= 3; } catch (e) {} try { m = /(?:^|;\s*)phortnite_ban=(\d+)/.exec(document.cookie); b = b || (!!m && +m[1] >= 3); } catch (e) {} try { if (b && localStorage.getItem('phortnite.banby')) c.add('ls-banned'); } catch (e) {} /* 'phortnite.carry:' */ })(document.documentElement.classList);</script>
   <style>
     #lockscreen {
       position: fixed; inset: 0; z-index: 200; overflow-y: auto; -webkit-overflow-scrolling: touch;
@@ -69,6 +69,11 @@
     #lockscreen[data-state="error"] .ls-retry { display: block; }
     #lockscreen[data-state="error"] .ls-ask, #lockscreen[data-state="fatal"] .ls-ask { display: none; }
     .ls-t-ban, .ls-ban, .ls-unban, .ls-unban-open { display: none; }
+    .ls-t-open, #lockscreen[data-open] .ls-t-lock { display: none; }
+    #lockscreen[data-open]:not([data-state]) .ls-card, html.ls-banned #lockscreen[data-open]:not([data-state]) .ls-wait { display: none; }
+    #lockscreen[data-open]:not([data-state]) .ls-wait { display: flex; }
+    html.ls-banned #lockscreen[data-open]:not([data-state]) .ls-card { display: flex; }
+    #lockscreen[data-open][data-state="error"] .ls-t-open, #lockscreen[data-open][data-state="fatal"] .ls-t-open { display: inline; }
     #lockscreen[data-state="banned"] .ls-t-lock, html.ls-banned #lockscreen:not([data-state]) .ls-t-lock { display: none; }
     #lockscreen[data-state="banned"] .ls-t-ban, html.ls-banned #lockscreen:not([data-state]) .ls-t-ban { display: inline; }
     #lockscreen[data-state="banned"] .ls-ban, html.ls-banned #lockscreen:not([data-state]) .ls-ban { display: flex; }
@@ -217,11 +222,11 @@
 
   <div id="rotate"><div>↻ Turn your iPad sideways to play</div><button class="btn yellow rot-lobby">↩ LOBBY</button></div>
 
-  <div id="lockscreen" role="dialog" aria-modal="true" aria-labelledby="ls-title">
+  <div id="lockscreen" data-open="" role="dialog" aria-modal="true" aria-labelledby="ls-title">
     <div class="ls-wrap">
       <div class="logo ls-logo"><div class="logo-main">PHORTNITE</div></div>
       <form id="ls-card" class="ls-card" autocomplete="off" novalidate>
-        <h1 id="ls-title" class="ls-title"><span class="ls-t-lock"><span aria-hidden="true">🔒</span> This game is locked</span><span class="ls-t-ban"><span aria-hidden="true">🚫</span> Banned</span><span class="ls-t-face"><span aria-hidden="true">🙂</span> Use Face ID next time?</span><span class="ls-t-closed"><span aria-hidden="true">🚧</span> Closed for now</span></h1>
+        <h1 id="ls-title" class="ls-title"><span class="ls-t-lock"><span aria-hidden="true">🔒</span> This game is locked</span><span class="ls-t-ban"><span aria-hidden="true">🚫</span> Banned</span><span class="ls-t-face"><span aria-hidden="true">🙂</span> Use Face ID next time?</span><span class="ls-t-closed"><span aria-hidden="true">🚧</span> Closed for now</span><span class="ls-t-open">Oops!</span></h1>
         <p id="ls-closed" class="ls-closed"></p>
         <div class="ls-field">
           <div class="ls-face">
@@ -258,11 +263,11 @@
       </form>
       <div class="ls-wait" aria-live="polite">
         <div class="load-bar"><div class="ls-busy"></div></div>
-        <div class="ls-wait-text">Unlocking…</div>
+        <div class="ls-wait-text">Loading…</div>
       </div>
     </div>
     <noscript><p class="ls-msg">Turn on JavaScript to play Phortnite.</p></noscript>
   </div>
-  <script src="lock.js?h=aeb57fa2bb"></script>
+  <script src="lock.js?h=d82390db05"></script>
 </body>
 </html>
