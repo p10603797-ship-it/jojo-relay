@@ -1,7 +1,7 @@
 {
  "v": 1,
- "version": "2.9.1",
- "build": "644ba5fd5b10",
+ "version": "2.10.0",
+ "build": "4d755a0410c3",
  "builds": [
   {
    "id": "6d4f241a1c55",
@@ -46,6 +46,10 @@
   {
    "id": "644ba5fd5b10",
    "version": "2.9.1"
+  },
+  {
+   "id": "4d755a0410c3",
+   "version": "2.10.0"
   }
  ],
  "kdf": "PBKDF2-SHA256",
@@ -119,11 +123,11 @@
  "files": {
   "gz": {
    "path": "game.lock",
-   "iv": "y15xhk+pWx8OUzlh"
+   "iv": "dXmz9VWtf5bB6pAW"
   },
   "raw": {
    "path": "game.raw.lock",
-   "iv": "8NIU0WkmhLawiZew"
+   "iv": "NNFd+oSwBxJmr4Wq"
   }
  },
  "built": [
@@ -132,6 +136,7 @@
   "announce.json",
   "audio",
   "css",
+  "face",
   "fonts",
   "game.lock",
   "game.open",
@@ -151,16 +156,16 @@
   "hash": "KxKx6RPJh1N3zeYL3fJWXYdzT+UYuDYASIFw1HkRtz8="
  },
  "open": {
-  "k": "zGhQ40a1NokTHfwKuaOKqsAjAg5GY0f1/aS1+ZRZUK0=",
+  "k": "p4ydk9N1SxXpZsuXypvH//9tVTq4OH+gEove0aMqUgc=",
   "p": "WXfFhFAtrYQlbQrecUiXlg0whSSyw4lTZ+qqwwKeopU=",
   "files": {
    "gz": {
     "path": "game.open",
-    "iv": "i/xaCC831rUYPzzi"
+    "iv": "8L57om2ln7lpT9pz"
    },
    "raw": {
     "path": "game.raw.open",
-    "iv": "Exj+nWcvXIjsicxb"
+    "iv": "jmzSMibzNJncTGTh"
    }
   }
  }

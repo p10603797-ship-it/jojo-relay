@@ -1,0 +1,5 @@
+face.net: the two small nets that find a face in a picture (BlazeFace, 256 x 256, and Face Mesh, 192 x 192)
+Copyright Google LLC, MediaPipe (https://github.com/google-ai-edge/mediapipe), Apache License, Version 2.0
+(LICENSE.txt here), taken from the npm package @vladmandic/human 3.3.6 (MIT License, Copyright Vladimir
+Mandic). Changed: packed into one file with 16-bit weights and without the outputs the game doesn't use
+(tools/facenet.mjs), and the open mouth of the triangle list filled in.
