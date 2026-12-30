@@ -85,8 +85,8 @@ html body.adm-panel-open #toasts, html body.adm-quick-open #toasts { top: auto; 
 .adm-tabs { display: flex; gap: 8px; margin-bottom: 10px; }
 .adm-tab {
   flex: 1 1 auto; min-width: 0; min-height: 56px; border: 0; border-radius: 14px; cursor: pointer; color: #fff; white-space: nowrap;
-  background: rgba(255, 255, 255, 0.08); font-family: var(--font-title); font-size: 20px; letter-spacing: 1px; padding: 0 8px;
-  display: flex; align-items: center; justify-content: center; gap: 6px;
+  background: rgba(255, 255, 255, 0.08); font-family: var(--font-title); font-size: 17px; letter-spacing: 0.4px; padding: 0 6px;
+  display: flex; align-items: center; justify-content: center; gap: 4px;
 }
 .adm-tab > .adm-tw { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .adm-tab.sel { background: linear-gradient(180deg, #7cc8ff, #2a7be0); box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.25); }
@@ -460,8 +460,36 @@ body.watching #lobby .lb-map .lb-mgo { display: none; }
 @media (max-width: 980px) {
   .adm-tab { font-size: 15px; letter-spacing: 0.3px; padding: 0 5px; gap: 3px; }
 }
+@media (max-width: 800px) {
+  .adm-tab { font-size: 13px; letter-spacing: 0; padding: 0 4px; gap: 3px; }
+}
 @media (max-width: 760px) {
   .adm-tab .adm-tw { display: none; }
   .adm-tab { font-size: 22px; }
   .aa-ev { grid-template-columns: 64px 1fr; font-size: 14px; }
+}
+
+.adm-fbadge { background: var(--yellow); color: #1c1540; }
+.adm-faces { font-family: system-ui, -apple-system, sans-serif; display: flex; flex-direction: column; gap: 12px; }
+.adm-faces.hidden { display: none; }
+.adm-faces .af-top { font-size: 15px; opacity: 0.9; }
+.af-list, .af-olist { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.af-card { display: flex; gap: 18px; align-items: center; padding: 12px; border-radius: 14px; background: rgba(255, 255, 255, 0.07); }
+.af-card img { width: 192px; height: 240px; flex: none; border-radius: 10px; background: #000; }
+.af-side { flex: 1; min-width: 0; }
+.af-side > b { display: block; font-size: 24px; overflow-wrap: anywhere; }
+.af-side small { font-size: 14px; opacity: 0.75; }
+.af-btns { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 18px; align-items: center; }
+.af-btns .btn { min-width: 0; min-height: 56px; padding: 0 22px; }
+.af-btns .af-acct { padding: 0 14px; }
+.modal-body .af-yes { background: linear-gradient(180deg, #63e27c, #1f9d45); }
+.modal-body .af-no { background: linear-gradient(180deg, #ff7f73, #c8322a); }
+.af-olist { gap: 4px; }
+.af-olist li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 6px 12px; border-radius: 10px; background: rgba(255, 255, 255, 0.05); }
+.af-olist small { opacity: 0.7; font-size: 13px; margin-left: 6px; }
+@media (max-width: 620px) {
+  .af-card { gap: 12px; padding: 10px; }
+  .af-card img { width: 128px; height: 160px; }
+  .af-side > b { font-size: 19px; }
+  .af-btns { gap: 8px; margin-top: 10px; }
 }
