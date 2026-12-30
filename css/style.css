@@ -149,6 +149,8 @@ button { font-family: inherit; }
 .fs-row b { display: block; font-family: var(--font-title); font-weight: normal; font-size: 20px; letter-spacing: 1px; color: var(--yellow); }
 .fs-row small { font-family: system-ui, -apple-system, sans-serif; font-size: 13px; opacity: 0.85; line-height: 1.35; display: block; }
 .fs-mine { width: 56px; height: 70px; border-radius: 28px / 35px; flex: none; }
+.fs-mine + div { flex-basis: calc(100% - 90px); }
+.fs-mine ~ .fs-open { margin-left: 70px; }
 .fs-icon { width: 52px; height: 62px; flex: none; border-radius: 26px / 31px; border: 3px dashed #4fd2ff; background: radial-gradient(circle 4px at 32% 40%, #fff 95%, transparent), radial-gradient(circle 4px at 68% 40%, #fff 95%, transparent), radial-gradient(ellipse 11px 5px at 50% 72%, #ff6fb5 95%, transparent); }
 .fs-view { --a: 1.333; position: relative; width: min(560px, 100%, calc((100vh - 300px) * var(--a))); min-width: min(240px, 100%); aspect-ratio: var(--a); margin: 0 auto; border-radius: 14px; overflow: hidden; background: #0c0826; }
 .fs-view video { width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); opacity: 0; transition: opacity 0.3s; }
@@ -164,6 +166,16 @@ button { font-family: inherit; }
 .fs-btns { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
 .fs-photo { position: relative; overflow: hidden; }
 .fs-photo input { position: absolute; inset: 0; opacity: 0; cursor: pointer; font-size: 60px; }
+.fs-show.on { background: #2f9e5b; }
+.ft-lead { margin: 0 0 8px; }
+.ft-list { margin: 0; padding: 0 0 0 26px; font-family: system-ui, -apple-system, sans-serif; font-size: 15px; line-height: 1.4; }
+.ft-list li { margin: 0 0 7px; padding-left: 4px; }
+.ft-list li::marker, .ft-list b { color: var(--yellow); }
+.ft-tick { display: flex; align-items: center; gap: 14px; margin: 12px 0 0; padding: 10px 14px; min-height: 48px; border-radius: 10px; background: rgba(0, 0, 0, 0.28); font-family: system-ui, -apple-system, sans-serif; font-size: 16px; line-height: 1.35; cursor: pointer; }
+.ft-tick input { width: 34px; height: 34px; flex: none; accent-color: var(--yellow); }
+.ft-tick.ask { outline: 3px solid var(--yellow); animation: ft-ask 0.35s; }
+@keyframes ft-ask { 25% { transform: translateX(-7px); } 75% { transform: translateX(7px); } }
+.modal-body .ft-ask { min-height: 21px; margin: 6px 0 8px; text-align: center; font-size: 14px; color: var(--yellow); }
 body.face-fit #modal { background: none; align-items: flex-end; }
 body.face-fit #lobby, body.face-fit #stageplates { visibility: hidden; }
 body.face-fit .modal-card { width: min(640px, 100%); padding: 14px 18px; }
